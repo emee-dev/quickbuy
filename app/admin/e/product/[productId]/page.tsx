@@ -36,7 +36,7 @@ function EditProduct({ id }: { id: string }) {
 					submitLabel="Save changes"
 					onSubmit={async ({ images, ...fields }) => {
 						await update({
-							id,
+							id: id as Id<"products">,
 							...fields,
 							images: await saveImages(images),
 						});
